@@ -42,6 +42,11 @@ dependencies:
   shared_preferences: ^2.5.3
   webview_flutter: ^4.2.1
   webview_flutter_plus: ^0.4.16
+  desktop_window: ^0.4.2
+  window_manager: ^0.5.1
+  responsive_framework: ^1.5.1
+  responsive_builder: ^0.7.1
+
 
 
 dev_dependencies:

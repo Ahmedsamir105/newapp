@@ -1,62 +1,69 @@
 import 'package:animated_conditional_builder/animated_conditional_builder.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:newsapp/layout/cubit/cubit.dart';
 import 'package:newsapp/modules/webview/webview_screen.dart';
 
-Widget buildArticleItem(article , context) => InkWell(
-  onTap: ()
-  {
-    navigateTo(context, WebviewScreen(
-      articleUrl: '${article['url']}',
-    ));
-  },
-  child: Padding(
-    padding: const EdgeInsets.all(20.0),
-    child: Row(
-      children: [
-        Container(
-          width: 120.0,
-          height: 120.0,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10.0),
-              image: DecorationImage(
-                image: NetworkImage('${article['urlToImage']}'),
-                fit: BoxFit.cover,
+Widget buildArticleItem(article , context , index) => Container(
+  color: NewsCubit.get(context).selectedBusinessItem == index && NewsCubit.get(context).isDesktop ? Colors.grey[200]: null,
+  child: InkWell(
+    onTap: ()
+    {
+     /* navigateTo(context, WebviewScreen(
+        articleUrl: '${article['url']}',
+      ));*/
 
-              )
-          ),
-        ),
-        SizedBox(
-          width: 20.0,
-        ),
-        Expanded(
-          child: Container(
+      NewsCubit.get(context).SelectedBuissinessItem(index) ;
+
+    },
+    child: Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Row(
+        children: [
+          Container(
+            width: 120.0,
             height: 120.0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children:
-              [
-                Expanded(
-                  child: Text(
-                    '${article['title']} ',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    maxLines:3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                Text(
-                  '${article['publishedAt']}',
-                  style: TextStyle(
-                    color: Colors.grey,
-                  ),
-                ),
-              ],
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10.0),
+                image: DecorationImage(
+                  image: NetworkImage('${article['urlToImage']}'),
+                  fit: BoxFit.cover,
+
+                )
             ),
           ),
-        )
-      ],
+          SizedBox(
+            width: 20.0,
+          ),
+          Expanded(
+            child: Container(
+              height: 120.0,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children:
+                [
+                  Expanded(
+                    child: Text(
+                      '${article['title']} ',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      maxLines:3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  Text(
+                    '${article['publishedAt']}',
+                    style: TextStyle(
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
     ),
   ),
 );
@@ -74,7 +81,7 @@ Widget articleBuilder(List , context , {isSearch = false}) => AnimatedConditiona
   condition: List.length > 0,
   builder: (context) => ListView.separated(
     physics: BouncingScrollPhysics(),
-    itemBuilder: (context , index) => buildArticleItem(List[index], context),
+    itemBuilder: (context , index) => buildArticleItem(List[index], context , index),
     separatorBuilder: (context , index) => myDividor(),
     itemCount: 10,
   ),

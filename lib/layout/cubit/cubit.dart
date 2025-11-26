@@ -45,6 +45,14 @@ class NewsCubit extends Cubit<NewsStates> {
   }
 
   List<dynamic> business = [];
+  //List<bool> BusinessSelectedItems = [];
+  int selectedBusinessItem = 0 ;
+  bool isDesktop = false ;
+
+  void setDesktop(bool value) {
+    isDesktop = value;
+    emit(NewsSetDesktopState());
+  }
 
   void getBusiness() {
     emit(NewsGetBusinessLoadingState());
@@ -59,6 +67,10 @@ class NewsCubit extends Cubit<NewsStates> {
         )
         .then((value) {
           business = value!.data['articles'];
+          /*business.forEach((element)
+          {
+            BusinessSelectedItems.add(false);
+          });*/
           print(business[0]['title']);
 
           emit(NewsGetBusinessSuccessState());
@@ -67,6 +79,22 @@ class NewsCubit extends Cubit<NewsStates> {
           print('Business error: $error');
           emit(NewsGetBusinessErrorState(error.toString()));
         });
+  }
+
+  void SelectedBuissinessItem(int index)
+  {
+    selectedBusinessItem = index ;
+ /*   for(int i = 1 ; i < BusinessSelectedItems.length ; i++)
+      {
+        if(i == index)
+          {
+            BusinessSelectedItems[i] = true;
+          }else
+            {
+              BusinessSelectedItems[i] = false;
+            }
+      }*/
+    emit(NewsBusinessSelectedItemState());
   }
 
   List<dynamic> sports = [];

@@ -54,3 +54,5 @@ class NewsGetSearchErrorState extends NewsStates
 }
 
 class AppChangeModeState extends NewsStates{}
+class NewsBusinessSelectedItemState extends NewsStates{}
+class NewsSetDesktopState extends NewsStates{}
